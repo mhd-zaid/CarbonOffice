@@ -1,12 +1,45 @@
-# Symfony Docker (PHP8 / Caddy / Postgresql)
+# CarbonOffice
 
-A [Docker](https://www.docker.com/)-based installer and runtime for the [Symfony](https://symfony.com) web framework, with full [HTTP/2](https://symfony.com/doc/current/weblink.html), HTTP/3 and HTTPS support.
+Application web construite avec Symfony, EasyAdmin et PostgreSQL, dans le cadre d'un projet académique de Mastère à l'ESGI.
 
-## Getting Started
+## Présentation
 
-1. If not already done, [install Docker Compose](https://docs.docker.com/compose/install/)
-2. Run `docker compose build --pull --no-cache` to build fresh images
-3. Run `docker compose up` (the logs will be displayed in the current shell) or Run `docker compose up -d` to run in background 
-4. Open `https://localhost` in your favorite web browser and [accept the auto-generated TLS certificate](https://stackoverflow.com/a/15076602/1352334)
-5. Run `docker compose down --remove-orphans` to stop the Docker containers.
-6. Run `docker compose logs -f` to display current logs, `docker compose logs -f [CONTAINER_NAME]` to display specific container's current logs 
+CarbonOffice est un projet orienté développement backend autour de l'écosystème Symfony. Il s'appuie sur une base PostgreSQL et une interface d'administration fournie par EasyAdmin.
+
+## Stack technique
+
+- PHP / Symfony
+- EasyAdmin
+- PostgreSQL
+- Docker
+- Caddy pour le serveur web et le HTTPS local
+
+## Démarrage local
+
+Prérequis : Docker et Docker Compose.
+
+1. Construire les images :
+   ```bash
+   docker compose build --pull --no-cache
+   ```
+2. Démarrer les services :
+   ```bash
+   docker compose up
+   ```
+   Ou en arrière-plan :
+   ```bash
+   docker compose up -d
+   ```
+3. Ouvrir [https://localhost](https://localhost) dans le navigateur. L'environnement local utilise un certificat TLS généré automatiquement ; le navigateur peut demander de le confirmer.
+4. Consulter les journaux :
+   ```bash
+   docker compose logs -f
+   ```
+5. Arrêter les services :
+   ```bash
+   docker compose down --remove-orphans
+   ```
+
+## À propos
+
+Projet académique réalisé dans le cadre du Mastère à l'ESGI. Le dépôt sert de démonstration de compétences autour de Symfony et de Docker ; aucune instance publique de démonstration n'est actuellement annoncée.
